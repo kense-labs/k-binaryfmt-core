@@ -1,6 +1,6 @@
 # k-binaryfmt-core
 
-K1173 · 进程转储元数据 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1173 · 进程转储元数据 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 进程核心转储（ELF PT_NOTE）解析器，按 4 字节对齐步进遍历所有 note 条目并确保名称与描述载荷不越界。
 
@@ -11,7 +11,7 @@ K1173 · 进程转储元数据 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) ·
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_core;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-core --version "^0.1.0"
+k add kense-labs/k-binaryfmt-core --version "^0.1.1"
 k lock
 k audit
 ```
