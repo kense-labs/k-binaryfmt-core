@@ -1,0 +1,8 @@
+{
+  "scope": "进程核心转储（ELF PT_NOTE）解析器，按 4 字节对齐步进遍历所有 note 条目并确保名称与描述载荷不越界。",
+  "domain": "note 名称/描述长度对齐与截断样本共 24 组核心转储注释解析。",
+  "mutant": [
+    "        let step = 12 + core::align4(nsz) + core::align4(dsz);",
+    "        let step = 12 + nsz + dsz;"
+  ]
+}
