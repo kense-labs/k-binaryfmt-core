@@ -1,7 +1,7 @@
 namespace binaryfmt_core;
 
 import std;
-import .internal.core;
+import .internal.binaryfmt_core_core;
 
 struct CoreNotes {
     ok:             bool = false,
@@ -27,10 +27,10 @@ fn read_notes(b: const u8[:]) -> CoreNotes {
         if b.len - pos < 12 {
             return CoreNotes { ok: false, rc: 1, .. };
         }
-        let nsz = core::u32_le(b, pos);
-        let dsz = core::u32_le(b, pos + 4);
-        let ntype = core::u32_le(b, pos + 8);
-        let step = 12 + core::align4(nsz) + core::align4(dsz);
+        let nsz = binaryfmt_core_core::u32_le(b, pos);
+        let dsz = binaryfmt_core_core::u32_le(b, pos + 4);
+        let ntype = binaryfmt_core_core::u32_le(b, pos + 8);
+        let step = 12 + binaryfmt_core_core::align4(nsz) + binaryfmt_core_core::align4(dsz);
         if nsz < 0 || dsz < 0 || step > b.len - pos {
             return CoreNotes { ok: false, rc: 1, .. };
         }
