@@ -18,5 +18,11 @@ fn main() {
     let bad = binaryfmt_core::read_notes(trunc[..]);
     assert(!bad.ok && bad.rc == 1);
     assert(binaryfmt_core::core_diagnostic(bad.rc) == "truncated or malformed ELF core PT_NOTE segment");
+    var emp: u8[>..] = [];
+    let e1a = binaryfmt_core::read_notes(emp[..]);
+    assert(!e1a.ok && e1a.rc == 1);
+    let short_n: u8[4] = [0, 0, 0, 0];
+    let e1b = binaryfmt_core::read_notes(short_n[..]);
+    assert(!e1b.ok && e1b.rc == 1);
     print("E2E OK");
 }
