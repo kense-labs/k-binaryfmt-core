@@ -10,13 +10,13 @@ struct CoreNotes {
     prstatus_count: i64  = 0,
 }
 
-fn core_diagnostic(rc: i64) -> const u8[:] {
+inline fn core_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "truncated or malformed ELF core PT_NOTE segment";
 }
 
 // Note entry: [namesz(4), descsz(4), type(4), name(align4), desc(align4)]
-fn read_notes(b: const u8[:]) -> CoreNotes {
+inline fn read_notes(b: const u8[:]) -> CoreNotes {
     if b.len == 0 {
         return CoreNotes { ok: false, rc: 1, .. };
     }
